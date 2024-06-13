@@ -1,19 +1,23 @@
-import { Injectable, computed, signal } from '@angular/core';
-import { ForecastWeatherViewData } from '../../models/forecast-weather-view-data.interface';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import {
+  ForecastWeatherViewData,
+  transformOWDTPForecastWeatherToViewData,
+} from '../../models/forecast-weather-view-data.interface';
 import { WeatherLocation } from '../../models/weather-location.interface';
+import { WeatherDataApiService } from '../api/weather-data-api.service';
+import { NinjaDTOCity } from '../../models/api/ninja/ninja-dto-city.interface';
+import { WeatherDataStore } from '../../models/store/weather-data-store.interface';
+import { OWDTOForecastWeatherData } from '../../models/api/open-weather/ow-dto-forecast-weather-data.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class WeatherDataService {
-  weatherForecastStore = signal<{
-    [key: string]: {
-      location: WeatherLocation;
-      weatherData: ForecastWeatherViewData[];
-    };
-  }>({
+  private _weatherDataApiService = inject(WeatherDataApiService);
+
+  weatherForecastStore = signal<WeatherDataStore>({
     Chicago: {
-      location: { name: 'Chicago', country: 'US' },
+      location: { name: 'Chicago', country: 'US', lat: 0, long: 0 },
       weatherData: [
         {
           temp: 283,
@@ -42,5 +46,30 @@ export class WeatherDataService {
       location: WeatherLocation;
       weatherData: ForecastWeatherViewData[];
     };
+  }
+
+  addForecastLocation(lat: number, long: number, city: NinjaDTOCity) {
+    this._weatherDataApiService
+      .getDailyForecast(lat, long, 1)
+      .subscribe((forecast) => {
+        this.weatherForecastStore.update((currentStoreValue) => {
+          return {
+            ...currentStoreValue,
+            [city.name]: {
+              location: {
+                name: city.name,
+                country: city.country,
+                lat: city.latitude,
+                long: city.longitude,
+              },
+              weatherData: forecast.list.map(
+                (responseData: OWDTOForecastWeatherData) => {
+                  return transformOWDTPForecastWeatherToViewData(responseData);
+                }
+              ),
+            },
+          };
+        });
+      });
   }
 }

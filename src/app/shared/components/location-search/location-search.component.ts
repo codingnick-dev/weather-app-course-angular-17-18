@@ -29,6 +29,7 @@ import { debounceTime, filter, switchMap, tap } from 'rxjs';
 })
 export class LocationSearchComponent {
   private _openWeatherApiService = inject(WeatherDataApiService);
+  private _weatherDataServicer = inject(WeatherDataService);
 
   weatherLocationControl = new FormControl('');
   filteredLocationOptions!: Signal<NinjaDTOCity[]>;
@@ -57,6 +58,10 @@ export class LocationSearchComponent {
     mouseEvent.stopPropagation();
     const selectedCity = this.selectedCity();
     if (!selectedCity) return;
-    console.log(selectedCity);
+    this._weatherDataServicer.addForecastLocation(
+      selectedCity.latitude,
+      selectedCity.longitude,
+      selectedCity
+    );
   }
 }

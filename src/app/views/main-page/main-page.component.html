@@ -1,9 +1,12 @@
 <app-main-header></app-main-header>
 <div
-  class="weather-card-bg flex-fill d-flex gap-3 justify-content-center align-items-center"
+  class="weather-card-bg flex-fill d-flex gap-3 justify-content-center align-items-center flex-wrap"
 >
   <app-location-search></app-location-search>
+  @for (forecastWeatherLocationKey of forecastWeatherLocationKeys(); track
+  $index) {
   <app-weather-card
-    [weatherKey]="forecastWeatherLocationKeys()[0]"
+    [weatherKey]="forecastWeatherLocationKey"
   ></app-weather-card>
+  }
 </div>
