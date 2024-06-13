@@ -8,9 +8,21 @@
     [matAutocomplete]="auto"
   />
   <mat-autocomplete #auto="matAutocomplete">
-    <mat-option></mat-option>
+    @for (option of filteredLocationOptions(); track option) {
+    <mat-option
+      (click)="setSelectedCity(option)"
+      [value]="option.name + ' - ' + option.country"
+      >{{ option.name }} - {{ option.country }}</mat-option
+    >
+    }
   </mat-autocomplete>
-  <button mat-icon-button matSuffix color="primary">
+  <button
+    mat-icon-button
+    matSuffix
+    color="primary"
+    [disabled]="!selectedCity()"
+    (click)="addCityToWeatherForecast($event)"
+  >
     <mat-icon>add</mat-icon>
   </button>
 </mat-form-field>
