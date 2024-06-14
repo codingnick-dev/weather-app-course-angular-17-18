@@ -1,10 +1,13 @@
 <div class="d-flex flex-column weather-card-wrapper">
   <app-weather-card-header
     class="m-4"
-    [weatherToday]="weatherCardForecastDayForecast"
-    [location]="weatherLocation"
+    [weatherToday]="weatherData().weatherData[0]"
+    [location]="weatherData().location"
   ></app-weather-card-header>
   <div class="footer p-4">
-    <app-weather-card-forecast class="forecast"></app-weather-card-forecast>
+    <app-weather-card-forecast
+      [weatherCardForecastDayForecast]="weatherData().weatherData[0]"
+      class="forecast"
+    ></app-weather-card-forecast>
   </div>
 </div>

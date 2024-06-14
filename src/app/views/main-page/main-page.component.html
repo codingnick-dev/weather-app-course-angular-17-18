@@ -3,5 +3,7 @@
   class="weather-card-bg flex-fill d-flex gap-3 justify-content-center align-items-center"
 >
   <app-location-search></app-location-search>
-  <app-weather-card></app-weather-card>
+  <app-weather-card
+    [weatherKey]="forecastWeatherLocationKeys()[0]"
+  ></app-weather-card>
 </div>
