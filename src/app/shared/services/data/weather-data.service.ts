@@ -1,4 +1,4 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import {
   ForecastWeatherViewData,
   transformOWDTPForecastWeatherToViewData,
@@ -21,7 +21,35 @@ export class WeatherDataService {
     Object.keys(this.weatherForecastStore())
   );
 
-  constructor() {}
+  constructor() {
+    effect(() => {
+      const currentWeatherValue = this.weatherForecastStore();
+      localStorage.setItem('store', JSON.stringify(currentWeatherValue));
+    });
+
+    const localStorageString = localStorage.getItem('store');
+
+    this.weatherForecastStore.set(
+      localStorageString ? JSON.parse(localStorageString) : {}
+    );
+
+    if (Object.keys(this.weatherForecastStore()).length > 0) {
+      const today = new Date();
+      Object.entries(this.weatherForecastStore()).forEach(
+        ([key, forecastData]) => {
+          const todayForecastDate = new Date(
+            forecastData.weatherData[0].dt * 1000
+          );
+          if (todayForecastDate.getDate() !== today.getDate()) {
+            this.loadOrRefreshForecastForLocation(
+              key,
+              forecastData.extendedForecast ? undefined : 1
+            );
+          }
+        }
+      );
+    }
+  }
 
   getForecastDataForLocation(locationName: string) {
     /* Reason is because the Store returns reference with this
@@ -61,10 +89,10 @@ export class WeatherDataService {
       });
   }
 
-  loadOrRefreshForecastForLocation(cityKey: string) {
+  loadOrRefreshForecastForLocation(cityKey: string, timeFrameCount = 30) {
     const { lat, long } = this.weatherForecastStore()[cityKey].location;
     this._weatherDataApiService
-      .getDailyForecast(lat, long, 30)
+      .getDailyForecast(lat, long, timeFrameCount)
       .subscribe((forecast) => {
         const today = new Date();
         this.weatherForecastStore.update((currentStoreValue) => {
