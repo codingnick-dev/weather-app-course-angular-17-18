@@ -1,6 +1,6 @@
-<div class="text-uppercase h4 text-white">Mon</div>
-<img class="weather-icon" src="http://openweathermap.org/img/wn/10n@2x.png" />
+<div class="text-uppercase h4 text-white">{{ dayName() }}</div>
+<img class="weather-icon" [src]="weatherIcon()" />
 <div class="d-flex flex-column align-items-center">
-  <div class="text-white h5">10 °</div>
-  <div class="text-white">Raining</div>
+  <div class="text-white h5">{{ temperature() }}</div>
+  <div class="text-white">{{ weatherForecast().weather.main }}</div>
 </div>
