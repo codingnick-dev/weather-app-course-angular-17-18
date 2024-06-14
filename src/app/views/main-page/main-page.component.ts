@@ -16,4 +16,8 @@ export class MainPageComponent {
 
   forecastWeatherLocationKeys =
     this._weatherDataService.savedWeatherForecastsKeys;
+
+  deleteForecast(key: string) {
+    this._weatherDataService.deleteForecastForLocation(key);
+  }
 }

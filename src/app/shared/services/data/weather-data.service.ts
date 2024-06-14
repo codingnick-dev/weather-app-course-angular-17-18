@@ -72,4 +72,11 @@ export class WeatherDataService {
         });
       });
   }
+
+  deleteForecastForLocation(locationName: string) {
+    this.weatherForecastStore.update((currentStoreValue) => {
+      delete currentStoreValue[locationName];
+      return { ...currentStoreValue };
+    });
+  }
 }

@@ -7,6 +7,7 @@
   $index) {
   <app-weather-card
     [weatherKey]="forecastWeatherLocationKey"
+    (deleteForecast)="deleteForecast($event)"
   ></app-weather-card>
   }
 </div>

@@ -3,6 +3,7 @@
     class="m-4"
     [weatherToday]="weatherData().weatherData[0]"
     [location]="weatherData().location"
+    (deleteWeatherForecast)="removeForecast()"
   ></app-weather-card-header>
   <div class="footer p-4">
     <app-weather-card-forecast

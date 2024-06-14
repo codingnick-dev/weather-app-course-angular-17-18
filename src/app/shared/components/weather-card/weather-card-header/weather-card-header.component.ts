@@ -1,15 +1,17 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { ForecastWeatherViewData } from '../../../models/forecast-weather-view-data.interface';
 import { WeatherLocation } from '../../../models/weather-location.interface';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-weather-card-header',
   standalone: true,
-  imports: [],
+  imports: [MatIconModule],
   templateUrl: './weather-card-header.component.html',
   styleUrl: './weather-card-header.component.scss',
 })
 export class WeatherCardHeaderComponent {
+  deleteWeatherForecast = output<void>();
   weatherToday = input.required<ForecastWeatherViewData>();
   location = input.required<WeatherLocation>();
 
@@ -28,4 +30,8 @@ export class WeatherCardHeaderComponent {
       wind: weatherForcast.wind_speed + ' m/sec',
     };
   });
+
+  deleteWeatherForecastClick() {
+    this.deleteWeatherForecast.emit();
+  }
 }
