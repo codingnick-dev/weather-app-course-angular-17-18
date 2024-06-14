@@ -2,30 +2,30 @@
   <div
     class="text-white d-flex gap-2 flex-column justify-content-center align-items-center flex-50"
   >
-    <div class="location">Chicago</div>
+    <div class="location">{{ location().name }}</div>
     <div class="location-row-divider"></div>
-    <div class="h6">US</div>
+    <div class="h6">{{ location().country }}</div>
   </div>
   <div
     class="d-flex flex-column gap-2 flex-fill align-items-center justify-content-center"
   >
     <div class="text-white temperature d-flex gap-2">
-      <span>25.36 °</span>
+      <span>{{ viewWeatherData().temperature }}</span>
     </div>
     <span class="text-white-50-solid text-uppercase letter-spacing-1">
-      SCATTERED CLOUD
+      {{ viewWeatherData().weatherType }}
     </span>
     <div
       class="d-flex gap-2 w-75 text-white-50-solid text-center align-items-center"
     >
       <div class="d-flex flex-column gap-2 flex-50">
         <div class="text-uppercase letter-spacing-1">Humidity</div>
-        <div class="">31%</div>
+        <div class="">{{ viewWeatherData().humidity }}</div>
       </div>
       <div class="column-divider"></div>
       <div class="d-flex flex-column gap-2 flex-50">
         <div class="text-uppercase letter-spacing-1">Wind</div>
-        <div class="">6.78 m/sec</div>
+        <div class="">{{ viewWeatherData().wind }}</div>
       </div>
     </div>
   </div>
