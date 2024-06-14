@@ -11,5 +11,5 @@ import { ForecastWeatherViewData } from '../../../models/forecast-weather-view-d
 })
 export class WeatherCardForecastComponent {
   public weatherCardForecastDayForecast =
-    input.required<ForecastWeatherViewData>();
+    input.required<ForecastWeatherViewData[]>();
 }

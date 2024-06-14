@@ -15,20 +15,7 @@ import { OWDTOForecastWeatherData } from '../../models/api/open-weather/ow-dto-f
 export class WeatherDataService {
   private _weatherDataApiService = inject(WeatherDataApiService);
 
-  weatherForecastStore = signal<WeatherDataStore>({
-    Chicago: {
-      location: { name: 'Chicago', country: 'US', lat: 0, long: 0 },
-      weatherData: [
-        {
-          temp: 283,
-          dt: new Date().valueOf() / 1000,
-          humidity: 10,
-          wind_speed: 3.23,
-          weather: { description: 'Light Rain', icon: '10n', main: 'Raining' },
-        },
-      ],
-    },
-  });
+  weatherForecastStore = signal<WeatherDataStore>({});
 
   savedWeatherForecastsKeys = computed(() =>
     Object.keys(this.weatherForecastStore())
@@ -62,10 +49,42 @@ export class WeatherDataService {
                 lat: city.latitude,
                 long: city.longitude,
               },
+              extendedForecast: false,
               weatherData: forecast.list.map(
                 (responseData: OWDTOForecastWeatherData) => {
                   return transformOWDTPForecastWeatherToViewData(responseData);
                 }
+              ),
+            },
+          };
+        });
+      });
+  }
+
+  loadOrRefreshForecastForLocation(cityKey: string) {
+    const { lat, long } = this.weatherForecastStore()[cityKey].location;
+    this._weatherDataApiService
+      .getDailyForecast(lat, long, 30)
+      .subscribe((forecast) => {
+        const today = new Date();
+        this.weatherForecastStore.update((currentStoreValue) => {
+          return {
+            ...currentStoreValue,
+            [cityKey]: {
+              ...currentStoreValue[cityKey],
+              extendedForecast: true,
+              weatherData: [
+                forecast.list[0],
+                ...forecast.list.filter((singleForecast) => {
+                  const date = new Date(singleForecast.dt * 1000);
+                  return (
+                    date.getHours() > 10 &&
+                    date.getHours() < 14 &&
+                    today.getDate() !== date.getDate()
+                  );
+                }),
+              ].map((responseData) =>
+                transformOWDTPForecastWeatherToViewData(responseData)
               ),
             },
           };

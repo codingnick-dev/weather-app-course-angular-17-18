@@ -8,6 +8,7 @@
   <app-weather-card
     [weatherKey]="forecastWeatherLocationKey"
     (deleteForecast)="deleteForecast($event)"
+    (loadWeekForecast)="loadForecastForWeatherKey($event)"
   ></app-weather-card>
   }
 </div>

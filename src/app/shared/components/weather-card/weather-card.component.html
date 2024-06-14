@@ -5,10 +5,22 @@
     [location]="weatherData().location"
     (deleteWeatherForecast)="removeForecast()"
   ></app-weather-card-header>
+  @if (weatherFutureForecast().length > 0) {
   <div class="footer p-4">
     <app-weather-card-forecast
-      [weatherCardForecastDayForecast]="weatherData().weatherData[0]"
+      [weatherCardForecastDayForecast]="weatherFutureForecast()"
       class="forecast"
     ></app-weather-card-forecast>
   </div>
+  }@else {
+  <div class="d-flex pt-3 justify-content-center align-items-center m-4">
+    <button
+      class="d-flex bg-transparent border-0 text-white"
+      (click)="addFutureForecast()"
+    >
+      <mat-icon>add</mat-icon>
+      <mat-icon>date_range</mat-icon>
+    </button>
+  </div>
+  }
 </div>
